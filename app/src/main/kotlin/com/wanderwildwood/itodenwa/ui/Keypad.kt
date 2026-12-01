@@ -106,10 +106,24 @@ fun KeypadScreen(model: PhoneModel, typed: String, onTyped: (String) -> Unit, on
         val add = Numbers.pasteable(text)
         if (add.isEmpty()) notice = notNumber else onTyped(Numbers.dialable(typed + add))
     }
+    // Held, the number line copies what is typed; with nothing typed it pastes.
+    val copied = stringResource(R.string.number_copied)
+    val copyOrPaste = {
+        if (typed.isEmpty()) paste()
+        else {
+            runCatching { clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("", typed)) }
+            notice = copied
+        }
+    }
+    val nothingOpens = stringResource(R.string.nothing_opens)
+    val addLabel = stringResource(if (remember { Actions.hasContactsApp(context) }) R.string.call_menu_add_contact_connections else R.string.call_menu_add_contact)
 
     var who by remember { mutableStateOf<Who?>(null) }
+    // The number the contacts were last asked about: Add is offered only once they have answered.
+    var asked by remember { mutableStateOf("") }
     LaunchedEffect(typed, model.people) {
         who = if (Numbers.digits(typed).length >= Numbers.SHORTEST) withContext(Dispatchers.IO) { Lookup.get(context).who(typed) } else null
+        asked = typed
     }
     val found: List<Person> = remember(typed, model.people, who) {
         if (Numbers.digits(typed).isEmpty() || who != null) emptyList()
@@ -136,6 +150,12 @@ fun KeypadScreen(model: PhoneModel, typed: String, onTyped: (String) -> Unit, on
                                 p.numbers.firstOrNull()?.let { onTyped(Numbers.dialable(it.value)) }
                             }
                         }
+                        // A whole number that is nobody's yet: it can be given to someone.
+                        if (found.isEmpty() && asked == typed && Numbers.digits(typed).length >= Numbers.SHORTEST) {
+                            Found(AnnotatedString(addLabel), null) {
+                                if (!Actions.addToContacts(context, typed)) notice = nothingOpens
+                            }
+                        }
                     }
                 }
             }
@@ -146,7 +166,7 @@ fun KeypadScreen(model: PhoneModel, typed: String, onTyped: (String) -> Unit, on
                     style = MaterialTheme.typography.headlineLarge.copy(fontSize = 34.sp),
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
-                    modifier = Modifier.weight(1f).combinedClickable(onClick = {}, onLongClick = { buzz(); paste() }),
+                    modifier = Modifier.weight(1f).combinedClickable(onClick = {}, onLongClick = { buzz(); copyOrPaste() }),
                 )
                 if (typed.isEmpty() && clipHasText) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.height(52.dp).clickable { buzz(); paste() }.padding(horizontal = 8.dp)) {

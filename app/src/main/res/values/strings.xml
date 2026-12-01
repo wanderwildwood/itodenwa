@@ -91,6 +91,7 @@
     <string name="cd_delete">Delete</string>
     <string name="paste">Paste</string>
     <string name="paste_not_number">That is not a phone number</string>
+    <string name="number_copied">Copied</string>
 
     <string name="about_title">Handset %1$s</string>
     <string name="about_what">Calls, recent calls and the people to call. The app has no internet permission.</string>

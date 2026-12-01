@@ -89,6 +89,7 @@
     <string name="cd_delete">Löschen</string>
     <string name="paste">Einfügen</string>
     <string name="paste_not_number">Das ist keine Telefonnummer</string>
+    <string name="number_copied">Kopiert</string>
 
     <string name="about_title">Handset %1$s</string>
     <string name="about_what">Anrufe, letzte Anrufe und die Menschen, die du anrufst. Die App hat keine Internetberechtigung.</string>
