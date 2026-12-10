@@ -224,4 +224,10 @@ object Icons {
 
     /** A head and shoulders with a plus: put this number on a card. */
     val PersonAdd: ImageVector = lined("PersonAdd", "M11,13.5A5.25,5.25 0 1 1 11,3A5.25,5.25 0 1 1 11,13.5ZM1.5,25.5A9.5,8.5 0 0 1 20.5,25.5M23,7V15M19,11H27")
+
+    /** Two reels with a tape line between them: voicemail, beneath the 1 key. */
+    val Voicemail: ImageVector = lined(
+        "Voicemail",
+        "M9,14a4,4 0 1 1 8,0a4,4 0 1 1 -8,0M19,14a4,4 0 1 1 8,0a4,4 0 1 1 -8,0M13,10H15M13,18H15",
+    )
 }
