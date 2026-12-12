@@ -11,8 +11,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Column
@@ -291,16 +289,16 @@ fun KeyGrid(
                             ),
                     ) {
                         if (digit == '1') {
+                            // The reels show only while a voicemail is waiting; with none, an empty space of
+                            // their size keeps the 1 level with the 2 and 3 (and still when they come).
                             val waiting = stringResource(R.string.voicemail_waiting)
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Box(contentAlignment = Alignment.Center, modifier = Modifier.semantics { contentDescription = waiting }) {
-                                    TextMMD(text = "1", style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
-                                    if (oneMarked) Box(
-                                        Modifier.align(Alignment.CenterEnd).offset(x = 14.dp, y = (-6).dp).size(9.dp)
-                                            .background(MaterialTheme.colorScheme.onSurface, CircleShape),
-                                    )
-                                }
-                                Icon(Icons.Voicemail, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(16.dp))
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = if (oneMarked) Modifier.semantics { contentDescription = waiting } else Modifier,
+                            ) {
+                                TextMMD(text = "1", style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
+                                if (oneMarked) Icon(Icons.Voicemail, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(16.dp))
+                                else Spacer(Modifier.size(16.dp))
                             }
                         } else if (letters.isNotEmpty()) {
                             TextMMD(text = digit.toString(), style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
