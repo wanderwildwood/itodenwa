@@ -11,6 +11,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -264,7 +266,7 @@ fun KeyGrid(
     onKey: (Char) -> Unit,
     onPlus: (() -> Unit)?,
     keyHeight: androidx.compose.ui.unit.Dp = 56.dp,
-    /** A small dot beside the 1 key: a voicemail is waiting. Not drawn on the in-call keypad. */
+    /** The reels under the 1 key: a voicemail is waiting. Not drawn on the in-call keypad. */
     oneMarked: Boolean = false,
     onHold: ((Char) -> Boolean)? = null,
 ) {
@@ -289,16 +291,22 @@ fun KeyGrid(
                             ),
                     ) {
                         if (digit == '1') {
-                            // The reels show only while a voicemail is waiting; with none, an empty space of
-                            // their size keeps the 1 level with the 2 and 3 (and still when they come).
+                            // The reels show only while a voicemail is waiting. The line under the 1 is
+                            // always a blank line of the letters' own style, so it is exactly as tall as the
+                            // letters under 2 to 9 and the 1 sits where they sit, reels or none, at any text
+                            // size. The reels are drawn over that line and never change its height.
                             val waiting = stringResource(R.string.voicemail_waiting)
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = if (oneMarked) Modifier.semantics { contentDescription = waiting } else Modifier,
                             ) {
                                 TextMMD(text = "1", style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
-                                if (oneMarked) Icon(Icons.Voicemail, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(16.dp))
-                                else Spacer(Modifier.size(16.dp))
+                                Box(contentAlignment = Alignment.Center) {
+                                    TextMMD(text = " ", style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp, lineHeight = 16.sp), modifier = Modifier.clearAndSetSemantics { })
+                                    if (oneMarked) Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
+                                        Icon(Icons.Voicemail, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.requiredSize(20.dp))
+                                    }
+                                }
                             }
                         } else if (letters.isNotEmpty()) {
                             TextMMD(text = digit.toString(), style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
