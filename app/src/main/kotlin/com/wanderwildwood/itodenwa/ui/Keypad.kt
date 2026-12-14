@@ -11,6 +11,8 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -291,19 +293,26 @@ fun KeyGrid(
                             ),
                     ) {
                         if (digit == '1') {
-                            // The reels show only while a voicemail is waiting. The line under the 1 is
-                            // always a blank line of the letters' own style, so it is exactly as tall as the
-                            // letters under 2 to 9 and the 1 sits where they sit, reels or none, at any text
-                            // size. The reels are drawn over that line and never change its height.
+                            // The reels always sit under the 1, as the letters sit under 2 to 9; a dot beside
+                            // the 1 shows while a voicemail is waiting. The line under the 1 is a blank line of
+                            // the letters' own style, so it is exactly as tall as the letters and the 1 sits
+                            // where they sit at any text size. The reels are drawn over that line and the dot
+                            // over the 1's corner, so neither changes the key's height.
                             val waiting = stringResource(R.string.voicemail_waiting)
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = if (oneMarked) Modifier.semantics { contentDescription = waiting } else Modifier,
                             ) {
-                                TextMMD(text = "1", style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
+                                Box(contentAlignment = Alignment.Center) {
+                                    TextMMD(text = "1", style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
+                                    if (oneMarked) Box(
+                                        Modifier.align(Alignment.CenterEnd).offset(x = 14.dp, y = (-6).dp).size(9.dp)
+                                            .background(MaterialTheme.colorScheme.onSurface, CircleShape),
+                                    )
+                                }
                                 Box(contentAlignment = Alignment.Center) {
                                     TextMMD(text = " ", style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp, lineHeight = 16.sp), modifier = Modifier.clearAndSetSemantics { })
-                                    if (oneMarked) Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
+                                    Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
                                         Icon(Icons.Voicemail, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.requiredSize(20.dp))
                                     }
                                 }
