@@ -15,6 +15,7 @@ import com.wanderwildwood.itodenwa.data.Prefs
 import com.wanderwildwood.itodenwa.data.Quiet
 import com.wanderwildwood.itodenwa.data.Rules
 import com.wanderwildwood.itodenwa.data.Screened
+import com.wanderwildwood.itodenwa.data.Texts
 import com.wanderwildwood.itodenwa.data.ScreenedCall
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
@@ -95,6 +96,7 @@ class Screener : CallScreeningService() {
             inContacts = inContacts,
             starred = who?.starred == true,
             calledBefore = number != null && set.alwaysCalled && CallLogs.calledBefore(context, number),
+            textedBefore = number != null && set.alwaysTexted && Texts.from(context, number),
             inRingGroup = who != null && set.ringGroups.isNotEmpty() &&
                 Groups.rings(set.ringGroups, Groups.of(context, who.contactId)),
             repeat = repeat,

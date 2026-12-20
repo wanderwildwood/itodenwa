@@ -7,7 +7,7 @@ policy that cannot be checked is just a promise.
 
 ## What it asks for, and why
 
-`app/src/main/AndroidManifest.xml` declares eleven permissions, and `INTERNET` is not one of them.
+`app/src/main/AndroidManifest.xml` declares twelve permissions, and `INTERNET` is not one of them.
 
 - **Contacts** (`READ_CONTACTS`) — to put a name to every number, list favorites and contacts,
   and tell whether a caller is in Contacts when a blocking rule asks. Read only: Handset never
@@ -16,6 +16,11 @@ policy that cannot be checked is just a promise.
   is for deleting a call from Recents, clearing the lot, and marking missed calls seen so the
   missed-call notification goes. The screener reads the log too, for "numbers you have called"
   and "the same number twice within three minutes".
+- **Messages** (`READ_SMS`) — only for **Always ring: numbers that have texted you**, which is off
+  until you turn it on; Android asks you then, and not before (its question says "send and
+  view SMS": Handset sends none). While a call is being screened,
+  Handset reads who sent the messages you received, to see whether the caller is one of them.
+  It never reads what a message says, and keeps nothing from it.
 - **Phone calls** (`CALL_PHONE`) — to place a call when Call is pressed.
 - **Phone state** (`READ_PHONE_STATE`) — the names of the SIMs, for a phone with two and no
   default, the voicemail number the SIM gives, and whether the carrier says a voicemail is

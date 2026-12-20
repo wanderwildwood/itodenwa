@@ -30,6 +30,8 @@ data class RuleSet(
     val alwaysFavourites: Boolean = false,
     val alwaysCalled: Boolean = false,
     val alwaysRepeat: Boolean = false,
+    /** Numbers found among the senders of the messages received. */
+    val alwaysTexted: Boolean = false,
     /** The contact groups whose members always ring, by group id; empty for none. */
     val ringGroups: Set<Long> = emptySet(),
 )
@@ -46,6 +48,8 @@ data class Caller(
     val inContacts: Boolean?,
     val starred: Boolean = false,
     val calledBefore: Boolean = false,
+    /** Found among the senders of the messages received. */
+    val textedBefore: Boolean = false,
     /** In one of the contact groups that always ring. */
     val inRingGroup: Boolean = false,
     /** The same number called within the last three minutes. */
@@ -60,8 +64,8 @@ data class Caller(
  * The rules, in order. A pure function, so the order can be tested without a phone.
  *
  * 1. Shortly after an emergency call, every call rings.
- * 2. A favourite, a number you have called, or someone in a chosen contact group, rings past
- *    every rule below, where "Always ring" says so.
+ * 2. A favourite, a number you have called, a number that has texted you, or someone in a chosen
+ *    contact group, rings past every rule below, where "Always ring" says so.
  * 3. A prefix on the block list declines. (Whole numbers on the list are turned away by the
  *    phone itself, before this is asked.) A second call within three minutes does not get past
  *    the list: a caller put on it calling twice is still a caller put on it.
@@ -74,6 +78,7 @@ object Rules {
     fun decide(set: RuleSet, caller: Caller): Verdict {
         if (caller.afterEmergency) return Verdict(Action.RING)
         val known = (set.alwaysFavourites && caller.starred) || (set.alwaysCalled && caller.calledBefore) ||
+            (set.alwaysTexted && caller.textedBefore) ||
             (set.ringGroups.isNotEmpty() && caller.inRingGroup)
         if (known) return Verdict(Action.RING)
         if (caller.prefix != null) return Verdict(Action.DECLINE, Rule.BLOCK_LIST, caller.prefix)

@@ -456,14 +456,22 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
     var choosing by remember { mutableStateOf<Boolean?>(null) } // true: unknown numbers, false: hidden
     var isPhoneApp by remember { mutableStateOf(Actions.isPhoneApp(context)) }
     var mayReadContacts by remember { mutableStateOf(true) }
+    var mayReadTexts by remember { mutableStateOf(com.wanderwildwood.itodenwa.data.Texts.allowed(context)) }
     LifecycleResumeEffect(Unit) {
         isPhoneApp = Actions.isPhoneApp(context)
         mayReadContacts = context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+        mayReadTexts = com.wanderwildwood.itodenwa.data.Texts.allowed(context)
         model.refresh()
         v++
         onPauseOrDispose { }
     }
     val askContacts = rememberPermissionAsker(Manifest.permission.READ_CONTACTS) { granted, _ -> mayReadContacts = granted }
+    // Asked only when "numbers that have texted you" is switched on; a no leaves the switch off.
+    val askTexts = rememberPermissionAsker(Manifest.permission.READ_SMS) { granted, _ ->
+        mayReadTexts = granted
+        if (granted) prefs.rules = prefs.rules.copy(alwaysTexted = true)
+        v++
+    }
     var roleBlocked by rememberSaveable { mutableStateOf(false) }
     val askPhoneApp = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         isPhoneApp = Actions.isPhoneApp(context)
@@ -524,6 +532,20 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
             }
         }
 
+        item(key = "always-texted") {
+            SwitchRow(
+                stringResource(R.string.blocking_always_texted),
+                rules.alwaysTexted && mayReadTexts,
+                note = stringResource(if (rules.alwaysTexted && !mayReadTexts) R.string.blocking_texted_needs else R.string.blocking_texted_note),
+            ) { on ->
+                if (on && !mayReadTexts) {
+                    askTexts()
+                } else {
+                    prefs.rules = rules.copy(alwaysTexted = on)
+                    v++
+                }
+            }
+        }
         item(key = "always-groups") {
             SettingRow(
                 stringResource(R.string.blocking_groups),

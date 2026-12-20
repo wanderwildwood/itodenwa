@@ -200,6 +200,9 @@
     <string name="blocking_always_favourites">Favoriten</string>
     <string name="blocking_always_called">Nummern, die du angerufen hast</string>
     <string name="blocking_always_repeat">Dieselbe Nummer zweimal innerhalb von drei Minuten</string>
+    <string name="blocking_always_texted">Nummern, die dir geschrieben haben</string>
+    <string name="blocking_texted_note">Beim Einschalten fragt Android, ob Handset SMS senden und ansehen darf. Es sendet keine: Es schaut nur, wer dir geschrieben hat, während ein Anruf kommt.</string>
+    <string name="blocking_texted_needs">Handset darf deine Nachrichten nicht mehr lesen, daher wird das nicht geprüft. Schalte es wieder ein, um es zu erlauben.</string>
     <string name="blocking_groups">Kontaktgruppen</string>
     <string name="blocking_groups_empty">Noch keine Kontaktgruppen. Gruppen aus Connections oder einer anderen Kontakte-App stehen hier.</string>
     <string name="blocking_list">Blockierliste</string>

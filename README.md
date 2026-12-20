@@ -44,8 +44,10 @@ are named where they are used.
   Decline turns it away. A number counts as "not in Contacts" only when the contacts were read
   and it is not there, so a phone slow to answer never turns a friend away. All of it is off
   until you turn it on.
-- **Always ring**: favorites, numbers you have called, and the same number calling twice within
-  three minutes can each be let past the rules.
+- **Always ring**: favorites, numbers you have called, numbers that have texted you, the people
+  in chosen contact groups, and the same number calling twice within three minutes can each be
+  let past the rules. "Texted you" asks to read your messages when it is turned on; Handset looks
+  only at who sent them.
 - **A block list** of whole numbers and starts of numbers: `555*` blocks every number beginning
   555, `+44*` every number from the UK. Hold a row in Recents and press **Block**, or press Block
   on a number's page; each asks by changing what it says, and a second press does it. A blocked
