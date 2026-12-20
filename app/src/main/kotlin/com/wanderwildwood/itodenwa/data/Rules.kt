@@ -32,6 +32,12 @@ data class RuleSet(
     val alwaysRepeat: Boolean = false,
     /** Numbers found among the senders of the messages received. */
     val alwaysTexted: Boolean = false,
+    /**
+     * On a phone with two SIMs, the rules for numbers not in Contacts and for hidden numbers set
+     * for one SIM, by slot (1, 2). A SIM with none set here goes by [unknown] and [hidden].
+     */
+    val simUnknown: Map<Int, Action> = emptyMap(),
+    val simHidden: Map<Int, Action> = emptyMap(),
     /** The contact groups whose members always ring, by group id; empty for none. */
     val ringGroups: Set<Long> = emptySet(),
 )
@@ -58,6 +64,8 @@ data class Caller(
     val repeat: Boolean = false,
     /** The block-list prefix this number starts with, if any. */
     val prefix: String? = null,
+    /** The SIM slot (1, 2) the call came in on, or null when that is not known. */
+    val slot: Int? = null,
     /** An emergency call went out a short time ago: nothing is turned away, so a call back gets through. */
     val afterEmergency: Boolean = false,
 )
@@ -74,7 +82,8 @@ data class Caller(
  *    the list: a caller put on it calling twice is still a caller put on it.
  * 4. A second call within three minutes rings past the rules below, where "Always ring" says so.
  * 5. A hidden number gets the hidden-number rule.
- * 6. A number definitely not in the contacts gets that rule. Anyone in them, or a number whose
+ * 6. A number definitely not in the contacts gets that rule.
+ *    On a phone with two SIMs, 5 and 6 are the rules set for the SIM the call came in on. Anyone in them, or a number whose
  *    lookup failed, rings.
  */
 object Rules {
@@ -87,14 +96,17 @@ object Rules {
         if (known) return Verdict(Action.RING)
         if (caller.prefix != null) return Verdict(Action.DECLINE, Rule.BLOCK_LIST, caller.prefix)
         if (set.alwaysRepeat && caller.repeat) return Verdict(Action.RING)
+        val hidden = caller.slot?.let { set.simHidden[it] } ?: set.hidden
+        val unknown = caller.slot?.let { set.simUnknown[it] } ?: set.unknown
         if (caller.number == null) {
-            return if (set.hidden == Action.RING) Verdict(Action.RING) else Verdict(set.hidden, Rule.HIDDEN)
+            return if (hidden == Action.RING) Verdict(Action.RING) else Verdict(hidden, Rule.HIDDEN)
         }
-        if (caller.inContacts == false && set.unknown != Action.RING) return Verdict(set.unknown, Rule.NOT_IN_CONTACTS)
+        if (caller.inContacts == false && unknown != Action.RING) return Verdict(unknown, Rule.NOT_IN_CONTACTS)
         return Verdict(Action.RING)
     }
 
     /** Whether any rule could turn a call away or silence it: when none can, nothing is asked at all. */
     fun anyOn(set: RuleSet, prefixes: List<String>): Boolean =
-        set.unknown != Action.RING || set.hidden != Action.RING || prefixes.isNotEmpty()
+        set.unknown != Action.RING || set.hidden != Action.RING || prefixes.isNotEmpty() ||
+            set.simUnknown.values.any { it != Action.RING } || set.simHidden.values.any { it != Action.RING }
 }

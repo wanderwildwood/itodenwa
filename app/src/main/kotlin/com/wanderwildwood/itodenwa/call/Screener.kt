@@ -16,6 +16,7 @@ import com.wanderwildwood.itodenwa.data.Quiet
 import com.wanderwildwood.itodenwa.data.RingList
 import com.wanderwildwood.itodenwa.data.Rules
 import com.wanderwildwood.itodenwa.data.Screened
+import com.wanderwildwood.itodenwa.data.Sims
 import com.wanderwildwood.itodenwa.data.Texts
 import com.wanderwildwood.itodenwa.data.ScreenedCall
 import java.util.concurrent.atomic.AtomicBoolean
@@ -103,6 +104,7 @@ class Screener : CallScreeningService() {
                 Groups.rings(set.ringGroups, Groups.of(context, who.contactId)),
             repeat = repeat,
             prefix = number?.let { blocks.prefixFor(it, prefixes) },
+            slot = Sims.slotOf(context, details.accountHandle),
             afterEmergency = System.currentTimeMillis() - Prefs(context).lastEmergencyCall in 0 until EMERGENCY_MS ||
                 CallLogs.emergencyRecently(context, EMERGENCY_MS),
         )

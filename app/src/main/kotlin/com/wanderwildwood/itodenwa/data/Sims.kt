@@ -34,6 +34,14 @@ object Sims {
         SubscriptionManager.getSlotIndex(subId).takeIf { it >= 0 }?.plus(1)
     }.getOrNull()
 
+    /** The slot (1, 2) of the SIM behind [handle], or null when that is not known. */
+    @SuppressLint("MissingPermission")
+    fun slotOf(context: Context, handle: android.telecom.PhoneAccountHandle?): Int? = runCatching {
+        if (handle == null) return null
+        val subId = context.getSystemService(TelephonyManager::class.java).getSubscriptionId(handle)
+        SubscriptionManager.getSlotIndex(subId).takeIf { it >= 0 }?.plus(1)
+    }.getOrNull()
+
     /**
      * The slot (1, 2) of each SIM that can call, by its account id as the call log keeps it
      * (PHONE_ACCOUNT_ID); empty on a phone with only one, where Recents says nothing of SIMs.

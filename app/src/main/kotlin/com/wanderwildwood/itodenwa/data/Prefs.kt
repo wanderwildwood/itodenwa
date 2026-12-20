@@ -19,6 +19,8 @@ class Prefs(context: Context) {
             alwaysCalled = p.getBoolean(ALWAYS_CALLED, false),
             alwaysRepeat = p.getBoolean(ALWAYS_REPEAT, false),
             alwaysTexted = p.getBoolean(ALWAYS_TEXTED, false),
+            simUnknown = simActions(SIM_UNKNOWN),
+            simHidden = simActions(SIM_HIDDEN),
             ringGroups = p.getStringSet(RING_GROUPS, emptySet()).orEmpty().mapNotNull { it.toLongOrNull() }.toSet(),
         )
         set(v) {
@@ -29,9 +31,17 @@ class Prefs(context: Context) {
                 .putBoolean(ALWAYS_CALLED, v.alwaysCalled)
                 .putBoolean(ALWAYS_REPEAT, v.alwaysRepeat)
                 .putBoolean(ALWAYS_TEXTED, v.alwaysTexted)
+                .also { e -> SIM_SLOTS.forEach { s -> putOrRemove(e, "$SIM_UNKNOWN$s", v.simUnknown[s]); putOrRemove(e, "$SIM_HIDDEN$s", v.simHidden[s]) } }
                 .putStringSet(RING_GROUPS, v.ringGroups.map { it.toString() }.toSet())
                 .apply()
         }
+
+    private fun simActions(key: String): Map<Int, Action> =
+        SIM_SLOTS.mapNotNull { s -> p.getString("$key$s", null)?.let { n -> Action.entries.firstOrNull { it.name == n } }?.let { s to it } }.toMap()
+
+    private fun putOrRemove(e: android.content.SharedPreferences.Editor, key: String, a: Action?) {
+        if (a == null) e.remove(key) else e.putString(key, a.name)
+    }
 
     private fun action(name: String?): Action = Action.entries.firstOrNull { it.name == name } ?: Action.RING
 
@@ -118,6 +128,9 @@ class Prefs(context: Context) {
         private const val ALWAYS_REPEAT = "always_repeat"
         private const val RING_GROUPS = "always_groups"
         private const val ALWAYS_TEXTED = "always_texted"
+        private const val SIM_UNKNOWN = "rule_unknown_sim"
+        private const val SIM_HIDDEN = "rule_hidden_sim"
+        private val SIM_SLOTS = 1..2
         private const val THROUGH_FAVOURITES = "quiet_favourites"
         private const val THROUGH_REPEAT = "quiet_repeat"
         private const val UNKNOWN_TONE = "ringtone_unknown"

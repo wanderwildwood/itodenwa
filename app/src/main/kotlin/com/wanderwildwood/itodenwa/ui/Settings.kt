@@ -453,7 +453,7 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
     val context = LocalContext.current
     val prefs = remember { Prefs(context) }
     var v by remember { mutableIntStateOf(0) }
-    var choosing by remember { mutableStateOf<Boolean?>(null) } // true: unknown numbers, false: hidden
+    var choosing by remember { mutableStateOf<Choosing?>(null) }
     var isPhoneApp by remember { mutableStateOf(Actions.isPhoneApp(context)) }
     var mayReadContacts by remember { mutableStateOf(true) }
     var mayReadTexts by remember { mutableStateOf(com.wanderwildwood.itodenwa.data.Texts.allowed(context)) }
@@ -478,6 +478,8 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
         roleBlocked = !isPhoneApp && RestrictedSettings.blocked(context, since = 35)
     }
     val rules = remember(v) { prefs.rules }
+    // On a phone with two SIMs the two rules are set for each SIM; with one, once.
+    val slots = remember(v) { com.wanderwildwood.itodenwa.data.Sims.slots(context).values.distinct().sorted() }
     val ringCount = remember(v) { com.wanderwildwood.itodenwa.data.RingList(context).lines().size }
     var groups by remember { mutableStateOf<List<com.wanderwildwood.itodenwa.data.ContactGroup>>(emptyList()) }
     LaunchedEffect(v, mayReadContacts) {
@@ -501,16 +503,28 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
                 })
             }
         }
-        if (!mayReadContacts && rules.unknown != Action.RING) {
+        if (!mayReadContacts && (rules.unknown != Action.RING || rules.simUnknown.values.any { it != Action.RING })) {
             item(key = "contacts") {
                 SettingRow(stringResource(R.string.blocking_needs_contacts), titleLines = 4, opens = false, onPress = { askContacts() })
             }
         }
-        item(key = "unknown") {
-            SettingRow(stringResource(R.string.blocking_unknown), summary = actionWord(rules.unknown), onPress = { choosing = true })
-        }
-        item(key = "hidden") {
-            SettingRow(stringResource(R.string.blocking_hidden), summary = actionWord(rules.hidden), onPress = { choosing = false })
+        if (slots.size < 2) {
+            item(key = "unknown") {
+                SettingRow(stringResource(R.string.blocking_unknown), summary = actionWord(rules.unknown), onPress = { choosing = Choosing(true, null) })
+            }
+            item(key = "hidden") {
+                SettingRow(stringResource(R.string.blocking_hidden), summary = actionWord(rules.hidden), onPress = { choosing = Choosing(false, null) })
+            }
+        } else {
+            slots.forEach { slot ->
+                item(key = "sim-$slot") { SettingsHeading(com.wanderwildwood.itodenwa.data.Sims.word(context, slot)) }
+                item(key = "unknown-$slot") {
+                    SettingRow(stringResource(R.string.blocking_unknown), summary = actionWord(rules.simUnknown[slot] ?: rules.unknown), onPress = { choosing = Choosing(true, slot) })
+                }
+                item(key = "hidden-$slot") {
+                    SettingRow(stringResource(R.string.blocking_hidden), summary = actionWord(rules.simHidden[slot] ?: rules.hidden), onPress = { choosing = Choosing(false, slot) })
+                }
+            }
         }
 
         item(key = "always") { SettingsHeading(stringResource(R.string.blocking_always)) }
@@ -575,18 +589,29 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
         }
     }
 
-    choosing?.let { unknown ->
-        val now = if (unknown) rules.unknown else rules.hidden
+    choosing?.let { c ->
+        val unknown = c.unknown
+        val slot = c.slot
+        val now = when {
+            slot == null -> if (unknown) rules.unknown else rules.hidden
+            unknown -> rules.simUnknown[slot] ?: rules.unknown
+            else -> rules.simHidden[slot] ?: rules.hidden
+        }
+        val title = stringResource(if (unknown) R.string.blocking_unknown else R.string.blocking_hidden)
         EInkDialog(onDismiss = { choosing = null }) {
             TextMMD(
-                text = stringResource(if (unknown) R.string.blocking_unknown else R.string.blocking_hidden),
+                text = if (slot == null) title else "$title · ${com.wanderwildwood.itodenwa.data.Sims.word(context, slot)}",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(8.dp))
             Action.entries.forEach { a ->
                 ChoiceRow(actionWord(a), a == now) {
-                    prefs.rules = if (unknown) rules.copy(unknown = a) else rules.copy(hidden = a)
+                    prefs.rules = when {
+                        slot == null -> if (unknown) rules.copy(unknown = a) else rules.copy(hidden = a)
+                        unknown -> rules.copy(simUnknown = rules.simUnknown + (slot to a))
+                        else -> rules.copy(simHidden = rules.simHidden + (slot to a))
+                    }
                     choosing = null
                     v++
                 }
@@ -596,6 +621,9 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
         }
     }
 }
+
+/** Which rule the choice dialog is open for: numbers not in Contacts or hidden ones, for one SIM or all. */
+private data class Choosing(val unknown: Boolean, val slot: Int?)
 
 /**
  * The line saying another app screens calls in Phone's place, or null when nothing says so.

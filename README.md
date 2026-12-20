@@ -42,8 +42,8 @@ are named where they are used.
   Contacts and hidden numbers can each be set to **Ring**, **Silence** or **Decline**. Silence
   lets the call in without a sound or the call screen: it is in Recents and goes to voicemail.
   Decline turns it away. A number counts as "not in Contacts" only when the contacts were read
-  and it is not there, so a phone slow to answer never turns a friend away. All of it is off
-  until you turn it on.
+  and it is not there, so a phone slow to answer never turns a friend away. On a phone with two
+  SIMs, each SIM has these two rules of its own. All of it is off until you turn it on.
 - **Always ring**: favorites, numbers you have called, numbers that have texted you, the people
   in chosen contact groups, and the same number calling twice within three minutes can each be
   let past the rules, and so can a list of numbers and patterns of your own, written as the
