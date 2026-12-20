@@ -204,9 +204,16 @@
     <string name="blocking_always_called">Numbers you have called</string>
     <string name="blocking_always_repeat">The same number twice within three minutes</string>
     <string name="blocking_always_texted">Numbers that have texted you</string>
-    <string name="blocking_texted_note">When this is turned on, Android asks whether Handset may send and view SMS. It sends none: it looks only at who sent the messages you received, while a call comes in.</string>
+    <string name="blocking_texted_note">Android asks to let Handset send and view SMS. It sends none, and looks only at who has texted you.</string>
     <string name="blocking_texted_needs">Handset may no longer read your messages, so this is not asked. Turn it on again to allow it.</string>
     <string name="blocking_groups">Contact groups</string>
+    <string name="ring_numbers">Numbers and patterns</string>
+    <string name="ring_numbers_empty">Numbers added here always ring, even when a rule above or a pattern on the block list would stop them.</string>
+    <string name="ring_add">Always ring a number</string>
+    <string name="ring_add_button">Add</string>
+    <string name="ring_add_note">A whole number, or a pattern: * for any digits, like 555*, and ? for any one digit (the . key types it), like 555 010 01??.</string>
+    <string name="ring_already">Already on the list</string>
+    <string name="ring_remove_armed">Remove — tap again</string>
     <string name="blocking_groups_empty">No contact groups yet. Groups made in Connections, or any contacts app, are listed here.</string>
     <string name="blocking_list">Block list</string>
     <string name="blocking_numbers">Blocked numbers</string>
@@ -226,7 +233,8 @@
     <string name="blocked_add">Block a number</string>
     <string name="blocked_add_hint">Number</string>
     <string name="blocked_already">Already blocked</string>
-    <string name="blocked_add_note">End with * to block every number that starts that way, like 555*.</string>
+    <string name="blocked_add_note">End with * to block every number that starts that way, like 555*. A ? stands for any one digit (the . key types it), so 555 010 01?? blocks a hundred numbers.</string>
+    <string name="pattern_note">\? is any one digit, * any digits</string>
     <string name="blocked_add_failed">The number could not be blocked. Handset has to be the phone app to block whole numbers.</string>
     <string name="blocked_needs_phone_app">Whole numbers are kept in the phone\'s own block list, which only the phone app may read. Numbers ending in * are kept here.</string>
     <!-- %1$s is the start of the numbers, like 555 -->

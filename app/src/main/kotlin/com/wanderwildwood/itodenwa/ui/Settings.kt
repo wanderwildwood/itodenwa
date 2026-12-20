@@ -236,7 +236,7 @@ fun SettingsScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
     val nothing = stringResource(R.string.nothing_opens)
 
     val rules = remember(v) { prefs.rules }
-    val blockingOn = remember(v, model.blocked) { Rules.anyOn(rules, model.blocked.filter { it.isPrefix }.map { it.text }) || model.blocked.isNotEmpty() }
+    val blockingOn = remember(v, model.blocked) { Rules.anyOn(rules, model.blocked.filter { it.isPattern }.map { it.text }) || model.blocked.isNotEmpty() }
     val speedSet = remember(v) { Prefs.SPEED_KEYS.count { prefs.speedDial(it) != null } }
     // On a phone with two SIMs, each can be given a name ("Work") that Recents and "Call from" use.
     val simSlots = remember { com.wanderwildwood.itodenwa.data.Sims.slots(context).values.sorted() }
@@ -478,6 +478,7 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
         roleBlocked = !isPhoneApp && RestrictedSettings.blocked(context, since = 35)
     }
     val rules = remember(v) { prefs.rules }
+    val ringCount = remember(v) { com.wanderwildwood.itodenwa.data.RingList(context).lines().size }
     var groups by remember { mutableStateOf<List<com.wanderwildwood.itodenwa.data.ContactGroup>>(emptyList()) }
     LaunchedEffect(v, mayReadContacts) {
         groups = withContext(Dispatchers.IO) { com.wanderwildwood.itodenwa.data.Groups.all(context) }
@@ -551,6 +552,15 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
                 stringResource(R.string.blocking_groups),
                 summary = ringGroupsSummary(groups, rules.ringGroups, stringResource(R.string.blocking_numbers_none)),
                 onPress = { onOpen(Page.RingGroups) },
+            )
+        }
+
+        item(key = "always-numbers") {
+            val n = ringCount
+            SettingRow(
+                stringResource(R.string.ring_numbers),
+                summary = if (n == 0) stringResource(R.string.blocking_numbers_none) else pluralStringResource(R.plurals.blocking_numbers_count, n, n),
+                onPress = { onOpen(Page.RingNumbers) },
             )
         }
 
@@ -685,7 +695,7 @@ fun BlockedNumbersScreen(model: PhoneModel, onBack: () -> Unit) {
         EInkDialog(onDismiss = { adding = false }) {
             TextMMD(text = stringResource(R.string.blocked_add), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            BareField(typed, { typed = it }, Modifier.fillMaxWidth(), keyboard = KeyboardType.Phone, hint = stringResource(R.string.blocked_add_hint), focusNow = true)
+            BareField(typed, { typed = typedPattern(it) }, Modifier.fillMaxWidth(), keyboard = KeyboardType.Phone, hint = stringResource(R.string.blocked_add_hint), focusNow = true)
             Spacer(Modifier.height(6.dp))
             TextMMD(text = stringResource(R.string.blocked_add_note), style = MaterialTheme.typography.labelSmall)
             Spacer(Modifier.height(12.dp))
@@ -713,10 +723,10 @@ fun BlockedNumbersScreen(model: PhoneModel, onBack: () -> Unit) {
 private fun BlockedRow(b: Blocked, onUnblock: () -> Unit) {
     val context = LocalContext.current
     val (armed, press) = rememberArmed(b) { onUnblock() }
-    val shown = if (b.isPrefix) b.text else Lookup.display(context, b.text)
+    val shown = if (b.isPattern) b.text else Lookup.display(context, b.text)
     PlainRow(
         title = if (armed) stringResource(R.string.unblock_armed) else shown,
-        note = if (armed) shown else if (b.isPrefix) stringResource(R.string.blocked_prefix_note, b.text.trimEnd('*')) else null,
+        note = if (armed) shown else patternNote(b.text),
         bold = armed,
         onPress = press,
     )
@@ -785,7 +795,7 @@ fun BlockedCallsScreen(model: PhoneModel, onBack: () -> Unit) {
             )
             Spacer(Modifier.height(8.dp))
             if (line != null) {
-                val shown = if (line.isPrefix) line.text else Lookup.display(context, line.text)
+                val shown = if (line.isPattern) line.text else Lookup.display(context, line.text)
                 NameRow(AnnotatedString(stringResource(R.string.unblock_this, shown))) {
                     BlockList(context).remove(line)
                     menu = null

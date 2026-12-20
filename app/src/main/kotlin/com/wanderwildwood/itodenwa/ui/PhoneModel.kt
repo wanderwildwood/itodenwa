@@ -131,8 +131,8 @@ class PhoneModel(app: Application) : AndroidViewModel(app) {
             val list = BlockList(app)
             val (readBlocked, hidden) = withContext(Dispatchers.IO) {
                 val all = runCatching { list.all() }.getOrDefault(emptyList())
-                val whole = all.filter { !it.isPrefix }
-                val prefixes = all.filter { it.isPrefix }.map { it.text }
+                val whole = all.filter { !it.isPattern }
+                val prefixes = all.filter { it.isPattern }.map { it.text }
                 val gone = readCalls.mapNotNull { it.number }.distinct().filter { n ->
                     whole.any { Numbers.same(it.text, n) } || list.prefixFor(n, prefixes) != null
                 }.toSet()
@@ -150,9 +150,9 @@ class PhoneModel(app: Application) : AndroidViewModel(app) {
 
     /** The line of the block list that stops [number], if any. */
     fun blocking(number: String): Blocked? {
-        val whole = blocked.filter { !it.isPrefix }
+        val whole = blocked.filter { !it.isPattern }
         whole.firstOrNull { Numbers.same(it.text, number) }?.let { return it }
-        val prefixes = blocked.filter { it.isPrefix }.map { it.text }
+        val prefixes = blocked.filter { it.isPattern }.map { it.text }
         val p = BlockList(getApplication()).prefixFor(number, prefixes) ?: return null
         return blocked.firstOrNull { it.text == p }
     }

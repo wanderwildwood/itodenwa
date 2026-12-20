@@ -201,9 +201,16 @@
     <string name="blocking_always_called">Nummern, die du angerufen hast</string>
     <string name="blocking_always_repeat">Dieselbe Nummer zweimal innerhalb von drei Minuten</string>
     <string name="blocking_always_texted">Nummern, die dir geschrieben haben</string>
-    <string name="blocking_texted_note">Beim Einschalten fragt Android, ob Handset SMS senden und ansehen darf. Es sendet keine: Es schaut nur, wer dir geschrieben hat, während ein Anruf kommt.</string>
+    <string name="blocking_texted_note">Android fragt, ob Handset SMS senden und ansehen darf. Es sendet keine und schaut nur, wer dir geschrieben hat.</string>
     <string name="blocking_texted_needs">Handset darf deine Nachrichten nicht mehr lesen, daher wird das nicht geprüft. Schalte es wieder ein, um es zu erlauben.</string>
     <string name="blocking_groups">Kontaktgruppen</string>
+    <string name="ring_numbers">Nummern und Muster</string>
+    <string name="ring_numbers_empty">Nummern, die hier stehen, klingeln immer, auch wenn eine Regel oben oder ein Muster auf der Sperrliste sie aufhalten würde.</string>
+    <string name="ring_add">Nummer immer klingeln lassen</string>
+    <string name="ring_add_button">Hinzufügen</string>
+    <string name="ring_add_note">Eine ganze Nummer oder ein Muster: * für beliebig viele Ziffern, etwa 555*, und ? für eine beliebige Ziffer (die Taste . tippt es), etwa 555 010 01??.</string>
+    <string name="ring_already">Steht schon auf der Liste</string>
+    <string name="ring_remove_armed">Entfernen — tippe erneut</string>
     <string name="blocking_groups_empty">Noch keine Kontaktgruppen. Gruppen aus Connections oder einer anderen Kontakte-App stehen hier.</string>
     <string name="blocking_list">Blockierliste</string>
     <string name="blocking_numbers">Blockierte Nummern</string>
@@ -223,7 +230,8 @@
     <string name="blocked_add">Nummer blockieren</string>
     <string name="blocked_add_hint">Nummer</string>
     <string name="blocked_already">Schon blockiert</string>
-    <string name="blocked_add_note">Mit * am Ende blockierst du jede Nummer, die so beginnt, etwa 555*.</string>
+    <string name="blocked_add_note">Mit * am Ende blockierst du jede Nummer, die so beginnt, etwa 555*. Ein ? steht für eine beliebige Ziffer (die Taste . tippt es), 555 010 01?? blockiert also hundert Nummern.</string>
+    <string name="pattern_note">\? ist eine beliebige Ziffer, * beliebig viele</string>
     <string name="blocked_add_failed">Die Nummer konnte nicht blockiert werden. Handset muss die Telefon-App sein, um ganze Nummern zu blockieren.</string>
     <string name="blocked_needs_phone_app">Ganze Nummern stehen in der Blockierliste des Telefons, die nur die Telefon-App lesen darf. Nummern mit * am Ende stehen hier.</string>
     <!-- %1$s is the start of the numbers, like 555 -->

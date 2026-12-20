@@ -50,6 +50,8 @@ data class Caller(
     val calledBefore: Boolean = false,
     /** Found among the senders of the messages received. */
     val textedBefore: Boolean = false,
+    /** The line of the Always-ring list this number is on, if any. */
+    val ringLine: String? = null,
     /** In one of the contact groups that always ring. */
     val inRingGroup: Boolean = false,
     /** The same number called within the last three minutes. */
@@ -64,8 +66,9 @@ data class Caller(
  * The rules, in order. A pure function, so the order can be tested without a phone.
  *
  * 1. Shortly after an emergency call, every call rings.
- * 2. A favourite, a number you have called, a number that has texted you, or someone in a chosen
- *    contact group, rings past every rule below, where "Always ring" says so.
+ * 2. A favourite, a number you have called, a number that has texted you, someone in a chosen
+ *    contact group, or a number on the Always-ring list, rings past every rule below, where
+ *    "Always ring" says so.
  * 3. A prefix on the block list declines. (Whole numbers on the list are turned away by the
  *    phone itself, before this is asked.) A second call within three minutes does not get past
  *    the list: a caller put on it calling twice is still a caller put on it.
@@ -79,6 +82,7 @@ object Rules {
         if (caller.afterEmergency) return Verdict(Action.RING)
         val known = (set.alwaysFavourites && caller.starred) || (set.alwaysCalled && caller.calledBefore) ||
             (set.alwaysTexted && caller.textedBefore) ||
+            caller.ringLine != null ||
             (set.ringGroups.isNotEmpty() && caller.inRingGroup)
         if (known) return Verdict(Action.RING)
         if (caller.prefix != null) return Verdict(Action.DECLINE, Rule.BLOCK_LIST, caller.prefix)

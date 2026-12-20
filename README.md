@@ -46,10 +46,12 @@ are named where they are used.
   until you turn it on.
 - **Always ring**: favorites, numbers you have called, numbers that have texted you, the people
   in chosen contact groups, and the same number calling twice within three minutes can each be
-  let past the rules. "Texted you" asks to read your messages when it is turned on; Handset looks
+  let past the rules, and so can a list of numbers and patterns of your own, written as the
+  block list's are. "Texted you" asks to read your messages when it is turned on; Handset looks
   only at who sent them.
-- **A block list** of whole numbers and starts of numbers: `555*` blocks every number beginning
-  555, `+44*` every number from the UK. Hold a row in Recents and press **Block**, or press Block
+- **A block list** of whole numbers and patterns: `555*` blocks every number beginning 555,
+  `+44*` every number from the UK, and `?` stands for any one digit, so `555 010 01??` blocks a
+  hundred numbers (the keypad's `.` key types the `?`). Hold a row in Recents and press **Block**, or press Block
   on a number's page; each asks by changing what it says, and a second press does it. A blocked
   number's calls leave Recents. Whole numbers go into Android's own blocked-numbers list, which
   messaging apps honor too. The list goes out to a file and comes back in Fossify's format.

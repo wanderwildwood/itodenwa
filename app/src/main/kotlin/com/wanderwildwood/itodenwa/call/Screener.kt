@@ -13,6 +13,7 @@ import com.wanderwildwood.itodenwa.data.Groups
 import com.wanderwildwood.itodenwa.data.Lookup
 import com.wanderwildwood.itodenwa.data.Prefs
 import com.wanderwildwood.itodenwa.data.Quiet
+import com.wanderwildwood.itodenwa.data.RingList
 import com.wanderwildwood.itodenwa.data.Rules
 import com.wanderwildwood.itodenwa.data.Screened
 import com.wanderwildwood.itodenwa.data.Texts
@@ -96,6 +97,7 @@ class Screener : CallScreeningService() {
             inContacts = inContacts,
             starred = who?.starred == true,
             calledBefore = number != null && set.alwaysCalled && CallLogs.calledBefore(context, number),
+            ringLine = number?.let { RingList(context).lineFor(it) },
             textedBefore = number != null && set.alwaysTexted && Texts.from(context, number),
             inRingGroup = who != null && set.ringGroups.isNotEmpty() &&
                 Groups.rings(set.ringGroups, Groups.of(context, who.contactId)),
