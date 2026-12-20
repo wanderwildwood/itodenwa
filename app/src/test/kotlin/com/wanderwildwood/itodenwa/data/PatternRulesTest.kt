@@ -29,18 +29,18 @@ class PatternRulesTest {
     @Test
     fun aQuestionMarkIsOneDigitExactly() {
         val n = "+15550100199"
-        assertTrue(Patterns.matches("+1 555 010 ??99", n, n, "(555) 010-0199"))
-        assertFalse(Patterns.matches("+1 555 010 ?99", n, n, "(555) 010-0199"))
-        assertFalse(Patterns.matches("+1 555 010 ???99", n, n, "(555) 010-0199"))
+        assertTrue(Patterns.matches("+1 555 010 ??99", n, n, "555-010-0199"))
+        assertFalse(Patterns.matches("+1 555 010 ?99", n, n, "555-010-0199"))
+        assertFalse(Patterns.matches("+1 555 010 ???99", n, n, "555-010-0199"))
         // At home, without the "+": the national form.
-        assertTrue(Patterns.matches("555 010 ??99", "5550100199", n, "(555) 010-0199"))
-        assertFalse(Patterns.matches("555 011 ??99", "5550100199", n, "(555) 010-0199"))
+        assertTrue(Patterns.matches("555 010 ??99", "5550100199", n, "555-010-0199"))
+        assertFalse(Patterns.matches("555 011 ??99", "5550100199", n, "555-010-0199"))
     }
 
     @Test
     fun aStarInTheMiddle() {
-        assertTrue(Patterns.matches("555*99", "5550100199", "+15550100199", "(555) 010-0199"))
-        assertFalse(Patterns.matches("555*98", "5550100199", "+15550100199", "(555) 010-0199"))
+        assertTrue(Patterns.matches("555*99", "5550100199", "+15550100199", "555-010-0199"))
+        assertFalse(Patterns.matches("555*98", "5550100199", "+15550100199", "555-010-0199"))
     }
 
     @Test
@@ -56,9 +56,9 @@ class PatternRulesTest {
     @Test
     fun theRingListTakesWholeNumbersAndPatterns() {
         val lines = listOf("5550100101", "+155501001??")
-        assertEquals("5550100101", Patterns.firstOnList(lines, "+1 555 010 0101", "+15550100101", "(555) 010-0101"))
-        assertEquals("+155501001??", Patterns.firstOnList(lines, "5550100142", "+15550100142", "(555) 010-0142"))
-        assertNull(Patterns.firstOnList(lines, "5550100242", "+15550100242", "(555) 010-0242"))
+        assertEquals("5550100101", Patterns.firstOnList(lines, "+1 555 010 0101", "+15550100101", "555-010-0101"))
+        assertEquals("+155501001??", Patterns.firstOnList(lines, "5550100142", "+15550100142", "555-010-0142"))
+        assertNull(Patterns.firstOnList(lines, "5550100242", "+15550100242", "555-010-0242"))
     }
 
     @Test
