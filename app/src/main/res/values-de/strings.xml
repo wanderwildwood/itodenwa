@@ -200,6 +200,8 @@
     <string name="blocking_always_favourites">Favoriten</string>
     <string name="blocking_always_called">Nummern, die du angerufen hast</string>
     <string name="blocking_always_repeat">Dieselbe Nummer zweimal innerhalb von drei Minuten</string>
+    <string name="blocking_groups">Kontaktgruppen</string>
+    <string name="blocking_groups_empty">Noch keine Kontaktgruppen. Gruppen aus Connections oder einer anderen Kontakte-App stehen hier.</string>
     <string name="blocking_list">Blockierliste</string>
     <string name="blocking_numbers">Blockierte Nummern</string>
     <string name="blocking_numbers_none">Keine</string>

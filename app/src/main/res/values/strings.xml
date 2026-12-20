@@ -203,6 +203,8 @@
     <string name="blocking_always_favourites">Favorites</string>
     <string name="blocking_always_called">Numbers you have called</string>
     <string name="blocking_always_repeat">The same number twice within three minutes</string>
+    <string name="blocking_groups">Contact groups</string>
+    <string name="blocking_groups_empty">No contact groups yet. Groups made in Connections, or any contacts app, are listed here.</string>
     <string name="blocking_list">Block list</string>
     <string name="blocking_numbers">Blocked numbers</string>
     <string name="blocking_numbers_none">None</string>

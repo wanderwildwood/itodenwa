@@ -470,6 +470,10 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
         roleBlocked = !isPhoneApp && RestrictedSettings.blocked(context, since = 35)
     }
     val rules = remember(v) { prefs.rules }
+    var groups by remember { mutableStateOf<List<com.wanderwildwood.itodenwa.data.ContactGroup>>(emptyList()) }
+    LaunchedEffect(v, mayReadContacts) {
+        groups = withContext(Dispatchers.IO) { com.wanderwildwood.itodenwa.data.Groups.all(context) }
+    }
     val elsewhere = remember(v, isPhoneApp) { screenedElsewhere(context, prefs) }
 
     SettingsPage(stringResource(R.string.settings_blocking), onBack) {
@@ -518,6 +522,14 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
                 prefs.rules = rules.copy(alwaysRepeat = it)
                 v++
             }
+        }
+
+        item(key = "always-groups") {
+            SettingRow(
+                stringResource(R.string.blocking_groups),
+                summary = ringGroupsSummary(groups, rules.ringGroups, stringResource(R.string.blocking_numbers_none)),
+                onPress = { onOpen(Page.RingGroups) },
+            )
         }
 
         item(key = "list") { SettingsHeading(stringResource(R.string.blocking_list)) }

@@ -18,6 +18,7 @@ class Prefs(context: Context) {
             alwaysFavourites = p.getBoolean(ALWAYS_FAVOURITES, false),
             alwaysCalled = p.getBoolean(ALWAYS_CALLED, false),
             alwaysRepeat = p.getBoolean(ALWAYS_REPEAT, false),
+            ringGroups = p.getStringSet(RING_GROUPS, emptySet()).orEmpty().mapNotNull { it.toLongOrNull() }.toSet(),
         )
         set(v) {
             p.edit()
@@ -26,6 +27,7 @@ class Prefs(context: Context) {
                 .putBoolean(ALWAYS_FAVOURITES, v.alwaysFavourites)
                 .putBoolean(ALWAYS_CALLED, v.alwaysCalled)
                 .putBoolean(ALWAYS_REPEAT, v.alwaysRepeat)
+                .putStringSet(RING_GROUPS, v.ringGroups.map { it.toString() }.toSet())
                 .apply()
         }
 
@@ -112,6 +114,7 @@ class Prefs(context: Context) {
         private const val ALWAYS_FAVOURITES = "always_favourites"
         private const val ALWAYS_CALLED = "always_called"
         private const val ALWAYS_REPEAT = "always_repeat"
+        private const val RING_GROUPS = "always_groups"
         private const val THROUGH_FAVOURITES = "quiet_favourites"
         private const val THROUGH_REPEAT = "quiet_repeat"
         private const val UNKNOWN_TONE = "ringtone_unknown"

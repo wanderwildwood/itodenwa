@@ -9,6 +9,7 @@ import com.wanderwildwood.itodenwa.data.Action
 import com.wanderwildwood.itodenwa.data.BlockList
 import com.wanderwildwood.itodenwa.data.CallLogs
 import com.wanderwildwood.itodenwa.data.Caller
+import com.wanderwildwood.itodenwa.data.Groups
 import com.wanderwildwood.itodenwa.data.Lookup
 import com.wanderwildwood.itodenwa.data.Prefs
 import com.wanderwildwood.itodenwa.data.Quiet
@@ -94,6 +95,8 @@ class Screener : CallScreeningService() {
             inContacts = inContacts,
             starred = who?.starred == true,
             calledBefore = number != null && set.alwaysCalled && CallLogs.calledBefore(context, number),
+            inRingGroup = who != null && set.ringGroups.isNotEmpty() &&
+                Groups.rings(set.ringGroups, Groups.of(context, who.contactId)),
             repeat = repeat,
             prefix = number?.let { blocks.prefixFor(it, prefixes) },
             afterEmergency = System.currentTimeMillis() - Prefs(context).lastEmergencyCall in 0 until EMERGENCY_MS ||
