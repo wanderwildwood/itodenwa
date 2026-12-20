@@ -104,7 +104,9 @@ class Screener : CallScreeningService() {
                 Groups.rings(set.ringGroups, Groups.of(context, who.contactId)),
             repeat = repeat,
             prefix = number?.let { blocks.prefixFor(it, prefixes) },
-            slot = Sims.slotOf(context, details.accountHandle),
+            // Only while there are two SIMs, as Blocking shows the rules per SIM only then: a
+            // rule left from a second SIM since taken out must not act unseen.
+            slot = if (Sims.slots(context).size >= 2) Sims.slotOf(context, details.accountHandle) else null,
             afterEmergency = System.currentTimeMillis() - Prefs(context).lastEmergencyCall in 0 until EMERGENCY_MS ||
                 CallLogs.emergencyRecently(context, EMERGENCY_MS),
         )
