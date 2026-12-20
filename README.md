@@ -47,8 +47,9 @@ are named where they are used.
 - **Always ring**: favorites, numbers you have called, numbers that have texted you, the people
   in chosen contact groups, and the same number calling twice within three minutes can each be
   let past the rules, and so can a list of numbers and patterns of your own, written as the
-  block list's are. "Texted you" asks to read your messages when it is turned on; Handset looks
-  only at who sent them.
+  block list's are. "Texted you" looks only at who sent your messages, and only while it is
+  on. Android lets the phone app read messages without asking, so Handset holds that
+  permission as the phone app; see [PRIVACY.md](PRIVACY.md).
 - **A block list** of whole numbers and patterns: `555*` blocks every number beginning 555,
   `+44*` every number from the UK, and `?` stands for any one digit, so `555 010 01??` blocks a
   hundred numbers (the keypad's `.` key types the `?`). Hold a row in Recents and press **Block**, or press Block

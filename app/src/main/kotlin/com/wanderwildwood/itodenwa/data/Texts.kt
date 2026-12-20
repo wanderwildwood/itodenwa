@@ -8,8 +8,8 @@ import android.provider.Telephony
 /**
  * Whether a number has texted this phone, for "Always ring: numbers that have texted you". Only
  * the sender column of the messages received is read, never a message itself, and only while a
- * call is being screened with that switch on. Needs READ_SMS, which is asked for when the switch
- * is turned on and at no other time.
+ * call is being screened with that switch on. Needs READ_SMS: Android grants it with the phone
+ * app's role (measured on API 31: GRANTED_BY_ROLE), and before that the switch asks for it.
  */
 object Texts {
 

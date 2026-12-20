@@ -17,10 +17,13 @@ policy that cannot be checked is just a promise.
   missed-call notification goes. The screener reads the log too, for "numbers you have called"
   and "the same number twice within three minutes".
 - **Messages** (`READ_SMS`) — only for **Always ring: numbers that have texted you**, which is off
-  until you turn it on; Android asks you then, and not before (its question says "send and
-  view SMS": Handset sends none). While a call is being screened,
+  until you turn it on. Android gives this permission to the phone app without asking, as it
+  does the call log, so once Handset is the phone app it holds it whether that switch is on or
+  not; Handset reads nothing until it is. While the switch is on and a call is being screened,
   Handset reads who sent the messages you received, to see whether the caller is one of them.
-  It never reads what a message says, and keeps nothing from it.
+  It never reads what a message says, and keeps nothing from it. (Before Handset is the phone
+  app, turning the switch on asks; Android's question says "send and view SMS": Handset sends
+  none.)
 - **Phone calls** (`CALL_PHONE`) — to place a call when Call is pressed.
 - **Phone state** (`READ_PHONE_STATE`) — the names of the SIMs, for a phone with two and no
   default, the voicemail number the SIM gives, and whether the carrier says a voicemail is

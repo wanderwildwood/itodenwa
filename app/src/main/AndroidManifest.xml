@@ -10,7 +10,8 @@
     <!-- Deleting a call from Recents, clearing them all, and marking missed calls seen. -->
     <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
     <!-- "Always ring: numbers that have texted you": only the senders of messages received are
-         read, while a call is screened, and only once that switch is on (it asks then). -->
+         read, while a call is screened, and only while that switch is on. Android grants it to the
+         phone app with the dialer role; before that, the switch asks. -->
     <uses-permission android:name="android.permission.READ_SMS" />
     <!-- The app's own ringer vibrates, for the few calls it rings itself. -->
     <uses-permission android:name="android.permission.VIBRATE" />

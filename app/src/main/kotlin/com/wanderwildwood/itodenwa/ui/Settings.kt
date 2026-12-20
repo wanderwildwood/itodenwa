@@ -466,7 +466,8 @@ fun BlockingScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
         onPauseOrDispose { }
     }
     val askContacts = rememberPermissionAsker(Manifest.permission.READ_CONTACTS) { granted, _ -> mayReadContacts = granted }
-    // Asked only when "numbers that have texted you" is switched on; a no leaves the switch off.
+    // Asked when "numbers that have texted you" is switched on and not yet held (the phone app
+    // holds it already, by its role); a no leaves the switch off.
     val askTexts = rememberPermissionAsker(Manifest.permission.READ_SMS) { granted, _ ->
         mayReadTexts = granted
         if (granted) prefs.rules = prefs.rules.copy(alwaysTexted = true)

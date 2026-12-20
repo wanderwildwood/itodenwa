@@ -201,7 +201,7 @@
     <string name="blocking_always_called">Nummern, die du angerufen hast</string>
     <string name="blocking_always_repeat">Dieselbe Nummer zweimal innerhalb von drei Minuten</string>
     <string name="blocking_always_texted">Nummern, die dir geschrieben haben</string>
-    <string name="blocking_texted_note">Android fragt, ob Handset SMS senden und ansehen darf. Es sendet keine und schaut nur, wer dir geschrieben hat.</string>
+    <string name="blocking_texted_note">Handset schaut nur, wer dir geschrieben hat, und nur solange das an ist. Android erlaubt das der Telefon-App, sonst fragt es.</string>
     <string name="blocking_texted_needs">Handset darf deine Nachrichten nicht mehr lesen, daher wird das nicht geprüft. Schalte es wieder ein, um es zu erlauben.</string>
     <string name="blocking_groups">Kontaktgruppen</string>
     <string name="ring_numbers">Nummern und Muster</string>

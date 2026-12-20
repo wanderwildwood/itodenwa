@@ -204,7 +204,7 @@
     <string name="blocking_always_called">Numbers you have called</string>
     <string name="blocking_always_repeat">The same number twice within three minutes</string>
     <string name="blocking_always_texted">Numbers that have texted you</string>
-    <string name="blocking_texted_note">Android asks to let Handset send and view SMS. It sends none, and looks only at who has texted you.</string>
+    <string name="blocking_texted_note">Handset looks only at who has texted you, and only while this is on. Android lets the phone app read messages; otherwise it asks.</string>
     <string name="blocking_texted_needs">Handset may no longer read your messages, so this is not asked. Turn it on again to allow it.</string>
     <string name="blocking_groups">Contact groups</string>
     <string name="ring_numbers">Numbers and patterns</string>
