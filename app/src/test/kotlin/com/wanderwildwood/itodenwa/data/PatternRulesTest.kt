@@ -55,17 +55,17 @@ class PatternRulesTest {
 
     @Test
     fun theRingListTakesWholeNumbersAndPatterns() {
-        val lines = listOf("5550100101", "+1555020????")
+        val lines = listOf("5550100101", "+155501001??")
         assertEquals("5550100101", Patterns.firstOnList(lines, "+1 555 010 0101", "+15550100101", "(555) 010-0101"))
-        assertEquals("+1555020????", Patterns.firstOnList(lines, "5550200142", "+15550200142", "(555) 020-0142"))
-        assertNull(Patterns.firstOnList(lines, "5550300142", "+15550300142", "(555) 030-0142"))
+        assertEquals("+155501001??", Patterns.firstOnList(lines, "5550100142", "+15550100142", "(555) 010-0142"))
+        assertNull(Patterns.firstOnList(lines, "5550100242", "+15550100242", "(555) 010-0242"))
     }
 
     @Test
     fun theRingListRingsPastThePatternsAndTheRules() {
         val set = RuleSet(unknown = Action.DECLINE, hidden = Action.DECLINE)
-        assertEquals(Action.RING, Rules.decide(set, Caller("5550200142", inContacts = false, ringLine = "555020??", prefix = "555*")).action)
-        assertEquals(Action.DECLINE, Rules.decide(set, Caller("5550200142", inContacts = false, prefix = "555*")).action)
+        assertEquals(Action.RING, Rules.decide(set, Caller("5550100142", inContacts = false, ringLine = "55501001??", prefix = "555*")).action)
+        assertEquals(Action.DECLINE, Rules.decide(set, Caller("5550100142", inContacts = false, prefix = "555*")).action)
     }
 
     @Test
