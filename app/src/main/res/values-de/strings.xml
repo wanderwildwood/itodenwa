@@ -195,7 +195,7 @@
     <string name="rule_ring">Klingeln</string>
     <string name="rule_silence">Stumm</string>
     <string name="rule_decline">Ablehnen</string>
-    <string name="blocking_choice_note">Stumm lässt den Anruf durch, ohne zu klingeln; er steht in den letzten Anrufen und geht zur Mailbox, wenn er ausgeklingelt hat. Ablehnen weist ihn sofort ab, meist direkt zur Mailbox, und er erscheint unter Blockierte Anrufe.</string>
+    <string name="blocking_choice_note">Stumm lässt den Anruf durch, ohne zu klingeln; er steht in den letzten Anrufen und geht, wenn niemand abnimmt, nach der üblichen Wartezeit zur Mailbox. Ablehnen weist ihn sofort ab, meist direkt zur Mailbox, und er erscheint unter Blockierte Anrufe.</string>
     <string name="blocking_always">Immer klingeln</string>
     <string name="blocking_always_favourites">Favoriten</string>
     <string name="blocking_always_called">Nummern, die du angerufen hast</string>

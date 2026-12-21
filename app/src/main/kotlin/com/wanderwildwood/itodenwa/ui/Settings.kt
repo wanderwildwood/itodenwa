@@ -114,6 +114,8 @@ internal fun SettingRow(
     title: String,
     summary: String? = null,
     titleLines: Int = 2,
+    /** A value under the label is kept to a few lines; a switch's fixed note is shown whole. */
+    summaryLines: Int = 6,
     bold: Boolean = false,
     opens: Boolean = true,
     trailing: (@Composable () -> Unit)? = null,
@@ -145,7 +147,8 @@ internal fun SettingRow(
                 TextMMD(
                     text = summary,
                     style = MaterialTheme.typography.bodySmall,
-                    // A note is read whole: six lines cut "Numbers that have texted you" short.
+                    maxLines = summaryLines,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
@@ -182,7 +185,8 @@ internal fun SettingsHeading(text: String) {
  */
 @Composable
 internal fun SwitchRow(title: String, checked: Boolean, note: String? = null, onChange: (Boolean) -> Unit) {
-    SettingRow(title, summary = note, titleLines = 3, opens = false, checked = checked, trailing = {
+    // The note is shown whole: six lines cut "Numbers that have texted you" short (forum, 12-21).
+    SettingRow(title, summary = note, titleLines = 3, summaryLines = Int.MAX_VALUE, opens = false, checked = checked, trailing = {
         SwitchMMD(checked = checked, onCheckedChange = null, modifier = Modifier.semantics { toggleableState = ToggleableState(checked) })
     }, onPress = { onChange(!checked) })
 }

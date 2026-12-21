@@ -198,7 +198,7 @@
     <string name="rule_ring">Ring</string>
     <string name="rule_silence">Silence</string>
     <string name="rule_decline">Decline</string>
-    <string name="blocking_choice_note">Silence lets the call come in without ringing; it is in Recents and goes to voicemail once it stops ringing. Decline turns it away at once, most often straight to voicemail, and it is listed under Blocked calls.</string>
+    <string name="blocking_choice_note">Silence lets the call come in without ringing; it is in Recents and, if no one answers, goes to voicemail after the usual wait. Decline turns it away at once, most often straight to voicemail, and it is listed under Blocked calls.</string>
     <string name="blocking_always">Always ring</string>
     <string name="blocking_always_favourites">Favorites</string>
     <string name="blocking_always_called">Numbers you have called</string>
