@@ -145,8 +145,7 @@ internal fun SettingRow(
                 TextMMD(
                     text = summary,
                     style = MaterialTheme.typography.bodySmall,
-                    maxLines = 6,
-                    overflow = TextOverflow.Ellipsis,
+                    // A note is read whole: six lines cut "Numbers that have texted you" short.
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
@@ -643,8 +642,9 @@ private fun screenedElsewhere(context: android.content.Context, prefs: Prefs): S
             .map { pkg -> context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(pkg, 0)).toString() }
     }.getOrDefault(emptyList())
     return when (prefs.lastCallScreened) {
-        false -> if (others.isEmpty()) context.getString(R.string.blocking_elsewhere)
-        else context.getString(R.string.blocking_elsewhere_named, others.joinToString(", "))
+        // With no other app left that could screen, none screened in Handset's place: a last call
+        // passed over before that app was removed says nothing about the next one.
+        false -> others.takeIf { it.isNotEmpty() }?.let { context.getString(R.string.blocking_elsewhere_named, it.joinToString(", ")) }
         null -> others.takeIf { it.isNotEmpty() }?.let { context.getString(R.string.blocking_elsewhere_maybe, it.joinToString(", ")) }
         true -> null
     }

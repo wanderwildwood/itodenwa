@@ -195,7 +195,7 @@
     <string name="rule_ring">Klingeln</string>
     <string name="rule_silence">Stumm</string>
     <string name="rule_decline">Ablehnen</string>
-    <string name="blocking_choice_note">Stumm lässt den Anruf durch, ohne zu klingeln; er steht in den letzten Anrufen und geht zur Mailbox. Ablehnen weist ihn ab, und er erscheint unter Blockierte Anrufe.</string>
+    <string name="blocking_choice_note">Stumm lässt den Anruf durch, ohne zu klingeln; er steht in den letzten Anrufen und geht zur Mailbox, wenn er ausgeklingelt hat. Ablehnen weist ihn sofort ab, meist direkt zur Mailbox, und er erscheint unter Blockierte Anrufe.</string>
     <string name="blocking_always">Immer klingeln</string>
     <string name="blocking_always_favourites">Favoriten</string>
     <string name="blocking_always_called">Nummern, die du angerufen hast</string>
@@ -221,7 +221,6 @@
     </plurals>
     <string name="blocking_not_phone_app">Blockieren funktioniert, solange Handset die Telefon-App ist. Mach Handset zur Telefon-App</string>
     <string name="blocking_needs_contacts">Um zu erkennen, wer nicht in den Kontakten ist, muss Handset die Kontakte lesen dürfen. Erlaube es</string>
-    <string name="blocking_elsewhere">Eine andere App hat den letzten Anruf anstelle von Handset geprüft, deshalb wurden diese Regeln nicht gefragt. Die Anrufer-ID- und Spam-App wird unter Standard-Apps gewählt.</string>
     <!-- %1$s names the apps -->
     <string name="blocking_elsewhere_named">%1$s hat den letzten Anruf anstelle von Handset geprüft, deshalb wurden diese Regeln nicht gefragt. Die Anrufer-ID- und Spam-App wird unter Standard-Apps gewählt.</string>
     <string name="blocking_elsewhere_maybe">%1$s kann Anrufe prüfen. Ist sie die Anrufer-ID- und Spam-App, prüft sie sie anstelle von Handset, und diese Regeln werden nicht gefragt. Das wird unter Standard-Apps gewählt.</string>

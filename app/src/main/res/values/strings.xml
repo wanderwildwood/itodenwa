@@ -198,7 +198,7 @@
     <string name="rule_ring">Ring</string>
     <string name="rule_silence">Silence</string>
     <string name="rule_decline">Decline</string>
-    <string name="blocking_choice_note">Silence lets the call come in without ringing; it is in Recents and goes to voicemail. Decline turns it away, and it is listed under Blocked calls.</string>
+    <string name="blocking_choice_note">Silence lets the call come in without ringing; it is in Recents and goes to voicemail once it stops ringing. Decline turns it away at once, most often straight to voicemail, and it is listed under Blocked calls.</string>
     <string name="blocking_always">Always ring</string>
     <string name="blocking_always_favourites">Favorites</string>
     <string name="blocking_always_called">Numbers you have called</string>
@@ -224,7 +224,6 @@
     </plurals>
     <string name="blocking_not_phone_app">Blocking works while Handset is the phone app. Make it the phone app</string>
     <string name="blocking_needs_contacts">To tell who is not in Contacts, Handset needs to read the contacts. Allow it</string>
-    <string name="blocking_elsewhere">Another app screened the last call in Handset\'s place, so these rules were not asked. The caller ID and spam app is chosen in Default apps.</string>
     <!-- %1$s names the apps -->
     <string name="blocking_elsewhere_named">%1$s screened the last call in Handset\'s place, so these rules were not asked. The caller ID and spam app is chosen in Default apps.</string>
     <string name="blocking_elsewhere_maybe">%1$s can screen calls. If it is the caller ID and spam app, it screens them in Handset\'s place and these rules are not asked. That is chosen in Default apps.</string>
