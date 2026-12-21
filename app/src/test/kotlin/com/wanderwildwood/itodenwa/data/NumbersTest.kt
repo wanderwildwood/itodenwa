@@ -9,6 +9,30 @@ import java.time.ZoneOffset
 class NumbersTest {
 
     @Test
+    fun aServiceCodeIsNotThePersonWhoseNumberItHolds() {
+        // A card that sets up call forwarding to a person holds their digits inside a code (forum, 12-21):
+        // it must never answer for that person's number, nor the person for the code.
+        val forward = "**21*15555550143#"
+        assertTrue(Numbers.isServiceCode(forward))
+        assertEquals(0, Numbers.match("555-555-0143", forward))
+        assertEquals(0, Numbers.match(forward, "+1 555 555 0143"))
+        assertFalse(Numbers.same("5555550143", "*#21#"))
+        // The code itself, however it is written, is still the same code.
+        assertTrue(Numbers.same(forward, "**21*1 555 555 0143#"))
+        assertFalse(Numbers.same(forward, "**61*15555550143#"))
+    }
+
+    @Test
+    fun aPrefixBeforeANumberIsNotAServiceCode() {
+        // "*67" hides the caller's number and then dials a person: that person is still who it is.
+        assertFalse(Numbers.isServiceCode("*67 555-555-0143"))
+        assertTrue(Numbers.same("*675555550143", "555-555-0143"))
+        // A pause and digits after a number keep it a number.
+        assertFalse(Numbers.isServiceCode("555-555-0143,1234#"))
+        assertFalse(Numbers.isServiceCode("+1 555 555 0143"))
+    }
+
+    @Test
     fun pastedTextKeepsOnlyDialableCharacters() {
         assertEquals("+15555550143", Numbers.pasteable(" +1 (555) 555-0143\n"))
         assertEquals("*675555550143", Numbers.pasteable("*67 555.555.0143"))

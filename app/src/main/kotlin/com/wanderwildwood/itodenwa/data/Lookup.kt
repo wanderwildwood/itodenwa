@@ -149,6 +149,9 @@ class Lookup private constructor(private val context: Context) {
                 val name = c.getString(2) ?: continue
                 val saved = c.getString(6).orEmpty()
                 val score = Numbers.match(number, saved)
+                // Android's own matching compares last digits only, so a call-forwarding card holding
+                // someone's digits inside a code comes back for that someone's number (forum, 12-21).
+                if (score == 0 && (Numbers.isServiceCode(saved) != Numbers.isServiceCode(number))) continue
                 if (score > bestScore) {
                     bestScore = score
                     best = Who(c.getLong(0), c.getString(1).orEmpty(), name, kindOf(c.getInt(3), c.getString(4)), c.getInt(5) == 1)

@@ -34,6 +34,11 @@ object Numbers {
      * match — ten digits agreeing beats seven.
      */
     fun match(a: String, b: String): Int {
+        // A service code is a code, not the person whose number it may carry ("**21*" + their number + "#"
+        // forwards calls to them): it matches only the same code.
+        if (isServiceCode(a) || isServiceCode(b)) {
+            return if (codeForm(a) == codeForm(b)) codeForm(a).length else 0
+        }
         val x = significant(a)
         val y = significant(b)
         if (x.isEmpty() || y.isEmpty()) return 0
@@ -45,6 +50,17 @@ object Numbers {
     }
 
     fun same(a: String, b: String): Boolean = match(a, b) > 0
+
+    /**
+     * Whether [raw] is a network service code (call forwarding, waiting, barring: "**21*…#", "*#21#"):
+     * it starts with "*" or "#" and ends with "#". A prefix such as "*67" before a number is not one.
+     */
+    fun isServiceCode(raw: String): Boolean {
+        val s = codeForm(raw)
+        return s.length > 1 && (s.first() == '*' || s.first() == '#') && s.last() == '#'
+    }
+
+    private fun codeForm(raw: String): String = raw.filter { it in '0'..'9' || it == '*' || it == '#' }
 
     /** A key to file a number under for [match] to look through: its last seven significant digits. */
     fun key(raw: String): String {
