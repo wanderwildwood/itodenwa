@@ -92,6 +92,12 @@ class MissedCalls : BroadcastReceiver() {
             )
         }
 
+        /**
+         * The missed calls' channel, made as the app opens: Android 13 and later asks whether the app
+         * may show notifications when its first channel is made, and only while the app is in front.
+         */
+        fun prepare(context: Context) = channel(context, MISSED, R.string.channel_missed)
+
         fun showMissed(context: Context, count: Int, number: String?) {
             channel(context, MISSED, R.string.channel_missed)
             val known = number?.takeIf { it.isNotBlank() }

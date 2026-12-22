@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.wanderwildwood.itodenwa.call.MissedCalls.prepare(this)
         if (savedInstanceState == null) {
             opening = openingFor(intent)
             backToCall(intent)
