@@ -242,7 +242,7 @@ fun InCallScreen(opened: Int, onDone: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
             )
             lastLine?.let {
-                TextMMD(text = it, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 22.sp), textAlign = TextAlign.Center, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+                TextMMD(text = it, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 22.sp), textAlign = TextAlign.Center, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
             }
 
             if (keypad && !ended && callState != Call.STATE_RINGING) {
