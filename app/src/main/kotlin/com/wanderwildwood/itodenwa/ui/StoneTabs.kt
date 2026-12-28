@@ -63,6 +63,8 @@ fun StoneTabs(
     /** Tabs with something waiting in them: a small dot at the corner, said aloud as [markedSaid]. It takes no room. */
     marked: Set<Int> = emptySet(),
     markedSaid: String = "",
+    /** The thin rule beneath; left off where the row sits in a bar that draws its own. */
+    rule: Boolean = true,
 ) {
     val base = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
     val measurer = rememberTextMeasurer()
@@ -132,8 +134,8 @@ fun StoneTabs(
                 }
             }
         }
-        // MMD's divider defaults to 3dp; the rule TopAppBarMMD draws is 1dp, and this matches it.
-        HorizontalDividerMMD(thickness = 1.dp)
+        // MMD's own 3dp, the same line HouseTopBar draws under a title.
+        if (rule) HorizontalDividerMMD()
     }
 }
 
