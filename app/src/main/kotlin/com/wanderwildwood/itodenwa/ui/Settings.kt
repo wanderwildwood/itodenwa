@@ -315,7 +315,7 @@ fun SettingsScreen(model: PhoneModel, onBack: () -> Unit, onOpen: (Page) -> Unit
                 prefs.vibrate = it
             }
         }
-        item(key = "dark") {
+        if (DarkMode.ownSwitch(context)) item(key = "dark") {
             SwitchRow(stringResource(R.string.settings_dark), DarkMode.on) {
                 DarkMode.set(context, it)
             }
