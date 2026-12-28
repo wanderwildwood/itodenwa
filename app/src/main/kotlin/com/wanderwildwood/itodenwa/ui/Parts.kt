@@ -338,7 +338,7 @@ internal fun LabelValue(label: String, value: String, lines: Int = 6, onPress: (
     DottedRule()
 }
 
-/** The top bar: the library's own, its height, type, inset and rule, as in every app here. */
+/** The top bar: the house's, the library's height, type and inset over a 3dp rule, as in every app here. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 internal fun Bar(
@@ -346,7 +346,7 @@ internal fun Bar(
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
 ) {
-    com.mudita.mmd.components.top_app_bar.TopAppBarMMD(
+    TopAppBarMMD(
         title = title,
         navigationIcon = navigationIcon,
         actions = actions,
